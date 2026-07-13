@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tern | Movilidad inteligente. Diseñada para vos.</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/favicon.png">
+    <meta name="description" content="Tern Link B7: bicicleta plegable para moverte rápido, guardarla fácil y llegar sin transpirar de más.">
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tern Link B7 | Diseñada para vos.">
+    <meta property="og:description" content="Bicicleta plegable urbana: se pliega en segundos, entra donde sea y te mueve a tu ritmo.">
+    <meta property="og:image" content="assets/video-thumbnail-2.jpg">
+    <meta property="og:locale" content="es_AR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tern Link B7 | Diseñada para vos.">
+    <meta name="twitter:description" content="Bicicleta plegable urbana: se pliega en segundos, entra donde sea y te mueve a tu ritmo.">
+    <meta name="twitter:image" content="assets/video-thumbnail-2.jpg">
+    <!-- Google Fonts: Inter & Outfit & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="sage-theme"> <!-- Theme class to control color filter -->
+    
+    <!-- Scroll progress bar -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Noise texture overlay for premium analog look -->
+    <div class="noise-overlay"></div>
+
+    <!-- Technical Grid Overlay (Visible in Wireframe Mode) -->
+    <div class="tech-grid-overlay" id="grid-overlay">
+        <div class="grid-col"><span>COL 1</span></div>
+        <div class="grid-col"><span>COL 2</span></div>
+        <div class="grid-col"><span>COL 3</span></div>
+        <div class="grid-col"><span>COL 4</span></div>
+        <div class="grid-col"><span>COL 5</span></div>
+        <div class="grid-col"><span>COL 6</span></div>
+        <div class="grid-col"><span>COL 7</span></div>
+        <div class="grid-col"><span>COL 8</span></div>
+        <div class="grid-col"><span>COL 9</span></div>
+        <div class="grid-col"><span>COL 10</span></div>
+        <div class="grid-col"><span>COL 11</span></div>
+        <div class="grid-col"><span>COL 12</span></div>
+    </div>
+
+    <!-- Floating Wireframe Controls -->
+    <div class="wireframe-control-panel">
+        <div class="panel-label">Inspector de Diseño</div>
+        <button id="toggle-wireframe-btn" class="wireframe-toggle-btn" aria-label="Alternar modo de cuadrícula técnica">
+            <i data-lucide="grid" class="btn-icon"></i>
+            <span>Ver Wireframe</span>
+        </button>
+    </div>
+
+    <!-- Header Navigation (Modular Grid Style) -->
+    <header class="header" id="main-header">
+        <div class="header-inner">
+            <a href="#" class="logo-wrapper" id="header-logo" aria-label="Tern Bicycles Logo">
+                <img src="assets/logo.png" alt="Tern Bicycles Logo" class="tern-logo-img">
+            </a>
+            
+            <div class="nav-pill-wrapper">
+                <nav class="nav-pill-container" id="main-nav" aria-label="Navegación principal">
+                    <a href="#beneficios" class="nav-link" id="nav-link-beneficios">BENEFICIOS</a>
+                    <a href="#tecnologias" class="nav-link" id="nav-link-caracteristicas">TECNOLOGÍAS</a>
+                    <a href="#color" class="nav-link" id="nav-link-color">COLORES</a>
+                    <a href="#accesorios" class="nav-link" id="nav-link-accesorios">ACCESORIOS</a>
+                    <a href="#opiniones" class="nav-link" id="nav-link-resenas">RESEÑAS</a>
+                </nav>
+            </div>
+
+            <div class="nav-actions" id="header-actions">
+                <button class="nav-icon-btn" aria-label="Usuario"><i data-lucide="user"></i></button>
+                <button class="nav-icon-btn" aria-label="Carrito de compras"><i data-lucide="shopping-cart"></i></button>
+                <button class="nav-icon-btn" aria-label="Buscar"><i data-lucide="search"></i></button>
+                <button class="nav-icon-btn nav-burger-btn" id="nav-burger" aria-label="Abrir menú" aria-expanded="false"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu (Hamburger Panel) -->
+    <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <nav class="mobile-menu-nav" aria-label="Navegación móvil">
+            <a href="#beneficios" class="mobile-nav-link">Beneficios</a>
+            <a href="#tecnologias" class="mobile-nav-link">Tecnologías</a>
+            <a href="#color" class="mobile-nav-link">Colores</a>
+            <a href="#accesorios" class="mobile-nav-link">Accesorios</a>
+            <a href="#opiniones" class="mobile-nav-link">Reseñas</a>
+        </nav>
+        <div class="mobile-menu-actions">
+            <button class="mobile-action-btn" aria-label="Usuario"><i data-lucide="user"></i><span>Mi cuenta</span></button>
+            <button class="mobile-action-btn" aria-label="Buscar"><i data-lucide="search"></i><span>Buscar</span></button>
+            <button class="mobile-action-btn" aria-label="Carrito de compras"><i data-lucide="shopping-cart"></i><span>Carrito</span></button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section (Immersive Grid Background) -->
+        <section class="hero" id="hero-section" aria-label="Sección Principal">
+            <div class="hero-overlay"></div>
+            
+            <div class="container hero-container">
+                <div class="hero-text-block">
+                    <p class="hero-eyebrow">LINK B7</p>
+                    <h1 class="hero-title" id="main-hero-title">
+                        <span class="word-mask"><span class="word-reveal">Diseñada</span></span>
+                        <span class="word-mask"><span class="word-reveal">para</span></span>
+                        <span class="word-mask"><span class="word-reveal">vos.</span></span>
+                    </h1>
+                    <p class="hero-paragraph" id="hero-paragraph-text">
+                        Una bicicleta plegable que se adapta a tu ritmo de todos los días.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Scroll cue -->
+            <a href="#beneficios" class="hero-scroll-cue" aria-label="Desplazate para ver más">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </a>
+            
+            <!-- Curve transition to next section -->
+            <div class="hero-curve-divider">
+                <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M0,120 Q600,10 1200,120 L1200,120 L0,120 Z" fill="#FCF9F2"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Wrapper for Sections with Continuous Warm Gradient Background -->
+        <div class="sections-gradient-wrapper">
+
+            <!-- Benefits Section (Structured Tech Cards) -->
+            <section class="benefits-section" id="beneficios" aria-label="Beneficios del Producto">
+                <!-- Decorative lime gradient orb -->
+                <div class="benefits-glow-orb"></div>
+                <!-- Decorative lime motif (moved from breath section, kept behind content) -->
+                <div class="motif-deco motif-benefits" aria-hidden="true"></div>
+                <div class="motif-deco motif-benefits-2" aria-hidden="true"></div>
+                <div class="container">
+                    <!-- Lime gradient definitions for icon strokes -->
+                    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+                        <defs>
+                            <linearGradient id="benefit-lime" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="24" y2="24" gradientTransform="translate(0 0)">
+                                <stop offset="0" stop-color="#d8d4ce"></stop>
+                                <stop offset="0.2" stop-color="#4a4640"></stop>
+                                <stop offset="0.5" stop-color="#050505"></stop>
+                                <stop offset="0.8" stop-color="#4a4640"></stop>
+                                <stop offset="1" stop-color="#d8d4ce"></stop>
+                                <animateTransform attributeName="gradientTransform" attributeType="XML" type="translate" values="0 0; 24 24" dur="4.2s" calcMode="linear" repeatCount="indefinite"></animateTransform>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <!-- 4-Column Grid -->
+                    <div class="benefits-grid-4col">
+                        <!-- Column 1 -->
+                        <div class="benefit-col">
+                            <div class="benefit-icon-wrapper-new">
+                                <i data-lucide="clock" class="benefit-icon-svg"></i>
+                            </div>
+                            <h3>Plegable en segundos</h3>
+                            <p>Se guarda en un instante, lista para el próximo viaje</p>
+                        </div>
+                        
+                        <!-- Column 2 -->
+                        <div class="benefit-col">
+                            <div class="benefit-icon-wrapper-new">
+                                <i data-lucide="shield-check" class="benefit-icon-svg"></i>
+                            </div>
+                            <h3>Segura y certificada</h3>
+                            <p>Cumple los estándares europeos de seguridad EN</p>
+                        </div>
+ 
+                        <!-- Column 3 -->
+                        <div class="benefit-col">
+                            <div class="benefit-icon-wrapper-new">
+                                <svg class="benefit-icon-svg benefit-icon-road" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4 2 20"></path><path d="M17.5 4 22 20"></path><path d="M12 4.5v3"></path><path d="M12 10.5v3"></path><path d="M12 16.5v3"></path></svg>
+                            </div>
+                            <h3>Ágil en ciudad</h3>
+                            <p>Ligera y práctica para todos los trayectos</p>
+                        </div>
+
+                        <!-- Column 4 -->
+                        <div class="benefit-col">
+                            <div class="benefit-icon-wrapper-new">
+                                <svg class="benefit-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(12 12) scale(1.186) translate(-12 -11.13)"><path d="M10.6 3.5a1 1 0 0 1 1-.8h.8a1 1 0 0 1 1 .8l.24 1.4a6.9 6.9 0 0 1 1.6.66l1.17-.8a1 1 0 0 1 1.27.12l.57.57a1 1 0 0 1 .12 1.27l-.8 1.17c.28.5.5 1.04.66 1.6l1.4.24a1 1 0 0 1 .8 1v.8a1 1 0 0 1-.8 1l-1.4.24a6.9 6.9 0 0 1-.66 1.6l.8 1.17a1 1 0 0 1-.12 1.27l-.57.57a1 1 0 0 1-1.27.12l-1.17-.8a6.9 6.9 0 0 1-1.6.66l-.24 1.4a1 1 0 0 1-1 .8h-.8a1 1 0 0 1-1-.8l-.24-1.4a6.9 6.9 0 0 1-1.6-.66l-1.17.8a1 1 0 0 1-1.27-.12l-.57-.57a1 1 0 0 1-.12-1.27l.8-1.17a6.9 6.9 0 0 1-.66-1.6l-1.4-.24a1 1 0 0 1-.8-1v-.8a1 1 0 0 1 .8-1l1.4-.24c.16-.56.38-1.1.66-1.6l-.8-1.17a1 1 0 0 1 .12-1.27l.57-.57a1 1 0 0 1 1.27-.12l1.17.8c.5-.28 1.04-.5 1.6-.66z"></path><circle cx="12" cy="11.13" r="2.6"></circle></g></svg>
+                            </div>
+                            <h3>Calidad que dura</h3>
+                            <p>Componentes premium pensados para el largo plazo</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Characteristics Section (Tern Technical Overview) -->
+            <section class="features-section" id="tecnologias">
+                <div class="motif-deco motif-tecnologias" aria-hidden="true"></div>
+                <div class="motif-deco motif-tecnologias-2" aria-hidden="true"></div>
+                <div class="container">
+                    <!-- Title block -->
+                    <div class="features-title-block">
+                        <h2 class="section-title">INNOVACIÓN EN CADA DETALLE</h2>
+                        <p class="section-subtitle">Ingeniería patentada en cada pieza: control, resistencia y plegado inteligente.</p>
+                    </div>
+
+                    <!-- Interactive Hotspots Diagram -->
+                    <div class="bike-diagram-container">
+                        <div class="bike-wrapper">
+                            <div class="bike-img-shadow-container">
+                                <img src="assets/bike-tech-grey-sm.png" alt="Tern Link B7" class="features-bike-img">
+                                <div class="bike-ground-shadow"></div>
+                            </div>
+                            <div class="hotspot hs-handlepost" data-key="handlepost">
+                                <div class="hotspot-dot"></div>
+                                <svg class="hotspot-line" viewBox="0 0 163 28">
+                                    <path d="M0 28 L163 0" fill="none" stroke="#1c1917" stroke-width="1" />
+                                </svg>
+                                <div class="hotspot-text">
+                                    <span class="hotspot-title">Altura a medida</span>
+                                    <p class="hotspot-description">Telescopic Handlepost: ajustá la altura del manillar al instante.</p>
+                                </div>
+                            </div>
+                            <div class="hotspot hs-qlock" data-key="qlock">
+                                <div class="hotspot-dot"></div>
+                                <svg class="hotspot-line" viewBox="0 0 158 23">
+                                    <path d="M0 0 L158 23" fill="none" stroke="#1c1917" stroke-width="1" />
+                                </svg>
+                                <div class="hotspot-text">
+                                    <span class="hotspot-title">Cierre inteligente</span>
+                                    <p class="hotspot-description">Q-Lock con AutoLock: pliega y fija el manubrio, certificado EN.</p>
+                                </div>
+                            </div>
+                            <div class="hotspot hs-fbl2" data-key="fbl2">
+                                <div class="hotspot-dot"></div>
+                                <svg class="hotspot-line" viewBox="0 0 268 96">
+                                    <path d="M0 0 L268 96" fill="none" stroke="#1c1917" stroke-width="1" />
+                                </svg>
+                                <div class="hotspot-text">
+                                    <span class="hotspot-title">Plegado express</span>
+                                    <p class="hotspot-description">Junta FBL 2: tres patentes que pliegan la bici al medio, firme.</p>
+                                </div>
+                            </div>
+                            <div class="hotspot hs-doubletruss" data-key="doubletruss">
+                                <div class="hotspot-dot"></div>
+                                <svg class="hotspot-line" viewBox="0 0 186 47">
+                                    <path d="M186 47 L0 0" fill="none" stroke="#1c1917" stroke-width="1" />
+                                </svg>
+                                <div class="hotspot-text">
+                                    <span class="hotspot-title">Cuadro indestructible</span>
+                                    <p class="hotspot-description">DoubleTruss: estructura 3D patentada que resiste torsiones.</p>
+                                </div>
+                            </div>
+                            <div class="hotspot hs-magnetix" data-key="magnetix">
+                                <div class="hotspot-dot"></div>
+                                <svg class="hotspot-line" viewBox="0 0 96 29">
+                                    <path d="M96 29 L0 0" fill="none" stroke="#1c1917" stroke-width="1" />
+                                </svg>
+                                <div class="hotspot-text">
+                                    <span class="hotspot-title">Imanes que sujetan</span>
+                                    <p class="hotspot-description">Magnetix 2.0: imanes de 10–15 Kgf que sujetan la bici cerrada.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistics grid (4 columns) -->
+                    <div class="features-stats-grid">
+                        <div class="stat-col">
+                            <span class="stat-label">PESO</span>
+                            <span class="stat-number" data-target="12.1" data-suffix=" KG" data-decimals="1">0 KG</span>
+                        </div>
+                        <div class="stat-col">
+                            <span class="stat-label">VELOCIDADES</span>
+                            <span class="stat-number stat-number-spaced" data-target="7" data-prefix="1-">0</span>
+                        </div>
+                        <div class="stat-col">
+                            <span class="stat-label">ENGRANAJES</span>
+                            <span class="stat-number stat-number-spaced" data-target="72" data-prefix="36-" data-suffix=" cm">0 cm</span>
+                        </div>
+                        <div class="stat-col">
+                            <span class="stat-label">PLEGADA</span>
+                            <span class="stat-number stat-number-spaced" data-target="80" data-prefix="39.5 x " data-suffix=" cm">0 cm</span>
+                        </div>
+                    </div>
+                    <!-- Call to Action button -->
+                    <div class="features-cta">
+                        <a class="btn-outline-pill" role="presentation">VER MÁS</a>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Video Section (Cinematic Split-Screen Grid) -->
+            <section class="video-section">
+                <div class="motif-deco motif-video" aria-hidden="true"></div>
+                <div class="motif-deco motif-video-2" aria-hidden="true"></div>
+                <div class="container video-grid-container">
+                    <div class="video-text-column">
+                        <h2 class="video-headline"><span class="nowrap">PLEGALA Y SEGUÍ</span></h2>
+                        <p class="video-description">
+                            En segundos queda lista para llevar en el transporte o guardar bajo tu escritorio.
+                        </p>
+                    </div>
+                    <div class="video-player-column">
+                        <div class="video-player-wrapper" id="video-player-wrapper">
+                            <img src="assets/video-thumbnail-2.jpg" alt="Video Tern Link B7" class="video-thumbnail">
+                            <div class="play-btn-overlay">
+                                <svg class="play-btn-svg-new" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="46" fill="#CEF008" />
+                                    <polygon points="42,33 70,50 42,67" fill="#1c1917" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Breath Section (scroll-pinned, image sequence) -->
+            <div class="breath-track" id="breath-track">
+                <section class="breath-section" id="breath-section">
+                    <div class="breath-carousel" aria-hidden="true">
+                        <div class="breath-slide active" style="background-image:url('assets/breath-slide-1.jpg')"></div>
+                        <div class="breath-slide" style="background-image:url('assets/breath-slide-3.jpg')"></div>
+                        <div class="breath-slide" style="background-image:url('assets/breath-slide-4.jpg')"></div>
+                    </div>
+                    <div class="breath-carousel-overlay" aria-hidden="true"></div>
+                    <div class="breath-content">
+                        <h2 class="breath-text">TE ACOMPAÑA A TODOS LADOS</h2>
+                        <div class="breath-divider-line"></div>
+                    </div>
+                </section>
+                <div class="breath-dots" role="tablist" aria-label="Seleccionar imagen" style="display:none;">
+                    <button class="b-dot active" data-idx="0" aria-label="Imagen 1"></button>
+                    <button class="b-dot" data-idx="1" aria-label="Imagen 2"></button>
+                    <button class="b-dot" data-idx="2" aria-label="Imagen 3"></button>
+                </div>
+            </div>
+
+            <!-- Calculator Section (Urban Impact Calculator) -->
+            <!-- Color Section (Choose your Tern Link B7) -->
+            <section class="color-section" id="color">
+                <div class="container">
+                    <div class="features-title-block">
+                        <h2 class="section-title">TU BICICLETA, TU ESTILO</h2>
+                        <p class="section-subtitle">Cuatro colores para que la Link B7 se vea tan única como tus recorridos.</p>
+                    </div>
+                    <div class="bike-diagram-container color-diagram-container">
+                        <button class="carousel-arrow carousel-arrow-prev color-carousel-prev" aria-label="Color anterior" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <div class="bike-stage">
+                            <div class="bike-slide bike-slide-side bike-slide-prev">
+                                <img src="assets/bike-blue-new.png" alt="" class="bike-slide-img">
+                            </div>
+                            <div class="bike-slide bike-slide-current">
+                                <div class="bike-img-shadow-container">
+                                    <div class="color-aura color-aura-intro active"></div>
+                                    <div class="color-aura color-aura-navy"></div>
+                                    <div class="color-aura color-aura-red"></div>
+                                    <div class="color-aura color-aura-grey"></div>
+                                    <div class="color-aura color-aura-blue"></div>
+                                    <img src="assets/bike-navy-new.png" alt="Tern Link B7" class="features-bike-img">
+                                </div>
+                            </div>
+                            <div class="bike-slide bike-slide-side bike-slide-next">
+                                <img src="assets/bike-red-new.png" alt="" class="bike-slide-img">
+                            </div>
+                        </div>
+                        <button class="carousel-arrow carousel-arrow-next color-carousel-next" aria-label="Siguiente color" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
+                    <p class="color-name-label">Azul Navy</p>
+                </div>
+            </section>
+
+            <!-- Calculator Section (Urban Impact Calculator) -->
+            <section class="calc-section" id="calculadora">
+                <div class="container calc-grid-container">
+                    <div class="calc-text-column">
+                        <h2 class="video-headline">CALCULADORA DE IMPACTO</h2>
+                        <p class="video-description">
+                            Cuánto tiempo y CO₂ ahorrás al cambiar el auto por la Link B7.
+                        </p>
+                        <a class="btn-outline-pill calc-cta" href="https://www.ternbicycles.com/py/tern-gives-back" target="_blank" rel="noopener noreferrer">REDUCÍ TU HUELLA</a>
+                    </div>
+                    <div class="calc-results-column">
+                        <!-- Input Card: distance slider (aligned with other cards) -->
+                        <div class="calc-slider-wrapper">
+                            <label for="distance-range">DISTANCIA DIARIA: <span id="distance-val">10</span> KM</label>
+                            <input type="range" id="distance-range" min="1" max="50" value="10">
+                        </div>
+                        <!-- Result Card 1: Time saved -->
+                        <div class="result-card">
+                            <div class="result-icon">
+                                <i data-lucide="clock"></i>
+                            </div>
+                            <div class="result-data">
+                                <h3 id="result-time">0 MIN</h3>
+                                <p>Tiempo libre ganado al evitar congestiones de tránsito urbano</p>
+                            </div>
+                        </div>
+                        <!-- Result Card 2: CO2 saved -->
+                        <div class="result-card">
+                            <div class="result-icon">
+                                <i data-lucide="leaf"></i>
+                            </div>
+                            <div class="result-data">
+                                <h3 id="result-co2">0 KG</h3>
+                                <p>CO₂ evitado a la atmósfera semanalmente vs. uso de vehículo particular</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Personalización (Accesorios) Section -->
+            <section class="accessories-section" id="accesorios">
+                <div class="motif-deco motif-accessories" aria-hidden="true"></div>
+                <div class="container">
+                    <!-- Title block for the next module -->
+                    <div class="personaliza-title-block">
+                        <h2 class="personaliza-title">PERSONALIZÁ TU<br>EXPERIENCIA</h2>
+                        <p class="personaliza-subtitle">Accesorios pensados para que la lleves, cargues y uses a tu manera.</p>
+                    </div>
+
+                    <!-- Accessories Carousel -->
+                    <div class="accessories-carousel">
+                        <button class="carousel-arrow carousel-arrow-prev" id="acc-prev" aria-label="Anterior" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <button class="carousel-arrow carousel-arrow-next" id="acc-next" aria-label="Siguiente" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    <!-- Accessories Grid -->
+                    <div class="accessories-grid">
+                        <!-- Card 1 -->
+<div class="accessory-card">
+                            <div class="accessory-img-wrapper">
+                                <img src="assets/acc-1.jpg" alt="Portaequipajes" class="accessory-img">
+                            </div>
+                            <div class="accessory-info">
+                                <h3 class="accessory-title">Portaequipajes</h3>
+                                <p class="accessory-description">Llevá tus cosas adelante, cómodo y a mano, en cada salida.</p>
+                                <a class="accessory-arrow-btn" role="presentation" aria-label="Ver Portaequipajes">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+<div class="accessory-card">
+                            <div class="accessory-img-wrapper">
+                                <img src="assets/acc-2.jpg" alt="Bandeja de carga" class="accessory-img">
+                            </div>
+                            <div class="accessory-info">
+                                <h3 class="accessory-title">Bandeja de carga</h3>
+                                <p class="accessory-description">Para esos días de carga pesada, siempre estable y seguro.</p>
+                                <a class="accessory-arrow-btn" role="presentation" aria-label="Ver Bandeja de carga">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+<div class="accessory-card">
+                            <div class="accessory-img-wrapper">
+                                <img src="assets/acc-funda.png" alt="Funda de transporte" class="accessory-img">
+                            </div>
+                            <div class="accessory-info">
+                                <h3 class="accessory-title">Funda de transporte</h3>
+                                <p class="accessory-description">Liviano y fácil de usar: protegé tu bici plegada donde vayas.</p>
+                                <a class="accessory-arrow-btn" role="presentation" aria-label="Ver Funda de transporte">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Card 4 -->
+<div class="accessory-card">
+                            <div class="accessory-img-wrapper">
+                                <img src="assets/acc-4.jpg" alt="Alforja de gran capacidad" class="accessory-img">
+                            </div>
+                            <div class="accessory-info">
+                                <h3 class="accessory-title">Alforja de gran capacidad</h3>
+                                <p class="accessory-description">La alforja ideal para las compras, con acceso rápido y simple.</p>
+                                <a class="accessory-arrow-btn" role="presentation" aria-label="Ver Alforja de gran capacidad">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Card 5 -->
+<div class="accessory-card accessory-card--extra">
+                            <div class="accessory-img-wrapper">
+                                <img src="assets/acc-packrack.webp" alt="Bolso de plataforma" class="accessory-img">
+                            </div>
+                            <div class="accessory-info">
+                                <h3 class="accessory-title">Bolso de plataforma</h3>
+                                <p class="accessory-description">Resistente y a mano sobre el portaequipajes, para todos tus días.</p>
+                                <a class="accessory-arrow-btn" role="presentation" aria-label="Ver Bolso de plataforma">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Card 6 -->
+<div class="accessory-card accessory-card--extra">
+                            <div class="accessory-img-wrapper">
+                                <img src="assets/acc-cargo-rack.jpg" alt="Portaequipajes trasero" class="accessory-img">
+                            </div>
+                            <div class="accessory-info">
+                                <h3 class="accessory-title">Portaequipajes trasero</h3>
+                                <p class="accessory-description">Firme y con luz integrada, sumá capacidad de carga por detrás.</p>
+                                <a class="accessory-arrow-btn" role="presentation" aria-label="Ver Portaequipajes trasero">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Card 7 -->
+<div class="accessory-card accessory-card--extra">
+                            <div class="accessory-img-wrapper">
+                                <img src="assets/acc-transporteur.jpg" alt="Canasto delantero" class="accessory-img">
+                            </div>
+                            <div class="accessory-info">
+                                <h3 class="accessory-title">Canasto delantero</h3>
+                                <p class="accessory-description">Amplio y a la vista, ideal para llevar las compras adelante.</p>
+                                <a class="accessory-arrow-btn" role="presentation" aria-label="Ver Canasto delantero">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Card 8 -->
+<div class="accessory-card accessory-card--extra">
+                            <div class="accessory-img-wrapper">
+                                <img src="assets/acc-ridepocket.webp" alt="Bolso de manillar" class="accessory-img">
+                            </div>
+                            <div class="accessory-info">
+                                <h3 class="accessory-title">Bolso de manillar</h3>
+                                <p class="accessory-description">Compacto y siempre a mano, para el celu, llaves y lo esencial.</p>
+                                <a class="accessory-arrow-btn" role="presentation" aria-label="Ver Bolso de manillar">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Accessories CTA -->
+                    <div class="accessories-cta">
+                        <a class="btn-outline-pill" role="presentation">VER MÁS</a>
+                    </div>
+                </div>
+                <!-- Ambient glow decoration -->
+                <div class="ambient-glow-orb"></div>
+            </section>
+
+            <!-- Reviews Section (Opiniones de la Comunidad) -->
+            <section id="opiniones" class="reviews-section">
+                <div class="motif-deco motif-reviews" aria-hidden="true"></div>
+                <div class="motif-deco motif-reviews-2" aria-hidden="true"></div>
+                <div class="grid-border-t"></div>
+                <div class="container">
+                    <div class="reviews-title-block">
+                        <h2 class="reviews-headline">COMUNIDAD TERN</h2>
+                    </div>
+
+                    <div class="reviews-carousel">
+                        <button class="carousel-arrow carousel-arrow-prev" id="rev-prev" aria-label="Reseña anterior" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <button class="carousel-arrow carousel-arrow-next" id="rev-next" aria-label="Reseña siguiente" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    <div class="reviews-pager">
+                        <div class="reviews-page active">
+                            <article class="review-card">
+                                <div class="review-stars">★★★★★</div>
+                                <p class="review-quote">"La mejor inversión que hice para moverme por la ciudad. Se pliega en menos de 10 segundos reales y entra perfecto en el baúl del auto para tramos largos."</p>
+                                <hr class="review-divider">
+                                <div class="review-author">
+                                    <span class="review-name">Ignacio R.</span>
+                                    <span class="review-loc">Tern Link B7 · Buenos Aires</span>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="reviews-page">
+                            <article class="review-card">
+                                <div class="review-stars">★★★★★</div>
+                                <p class="review-quote">"Increíblemente práctica. La subo al ascensor de la oficina y queda abajo del escritorio. Adiós a la preocupación por dejar la bici encadenada en la calle."</p>
+                                <hr class="review-divider">
+                                <div class="review-author">
+                                    <span class="review-name">Valeria S.</span>
+                                    <span class="review-loc">Tern Link B7 · Madrid</span>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="reviews-page">
+                            <article class="review-card">
+                                <div class="review-stars">★★★★★</div>
+                                <p class="review-quote">"Superó mis expectativas de rigidez y andar. Es sumamente fluido y se siente tan sólida como una bicicleta de cuadro completo."</p>
+                                <hr class="review-divider">
+                                <div class="review-author">
+                                    <span class="review-name">Martín F.</span>
+                                    <span class="review-loc">Tern Link B7 · Santiago</span>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="reviews-page">
+                            <article class="review-card">
+                                <div class="review-stars">★★★★★</div>
+                                <p class="review-quote">"La transmisión Shimano funciona de maravilla y las cubiertas agarran bárbaro el asfalto mojado. Un diseño de plegado superior en todos los aspectos."</p>
+                                <hr class="review-divider">
+                                <div class="review-author">
+                                    <span class="review-name">Carolina M.</span>
+                                    <span class="review-loc">Tern Link B7 · Bogotá</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                    </div>
+
+                    <div class="reviews-dots" role="tablist" aria-label="Seleccionar reseñas">
+                        <button class="r-dot active" data-idx="0" aria-label="Reseña 1"></button>
+                        <button class="r-dot" data-idx="1" aria-label="Reseña 2"></button>
+                        <button class="r-dot" data-idx="2" aria-label="Reseña 3"></button>
+                        <button class="r-dot" data-idx="3" aria-label="Reseña 4"></button>
+                    </div>
+                </div>
+            </section>
+
+
+
+
+
+        </div>
+    </main>
+
+    <!-- Footer (Multi-Column Grid Alignment) -->
+    <footer class="footer-v2">
+        <!-- Watermark logo (bird and brand text) on the left -->
+        <div class="container footer-v2-container">
+            <div class="footer-columns-grid">
+                <!-- Col 1 -->
+                <div class="footer-col">
+                    <div class="footer-group">
+                        <h4 class="footer-title">Distribuidores</h4>
+                        <ul class="footer-links">
+                            <li><a href="#" onclick="return false;">Encuentre un distribuidor</a></li>
+                            <li><a href="#" onclick="return false;">¿Por qué acudir a un distribuidor?</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div class="footer-col">
+                    <div class="footer-group">
+                        <h4 class="footer-title">Centro de asistencia</h4>
+                        <ul class="footer-links">
+                            <li><a href="#" onclick="return false;">Tern Care</a></li>
+                            <li><a href="#" onclick="return false;">Garantía</a></li>
+                            <li><a href="#" onclick="return false;">Registro de bicicletas</a></li>
+                            <li><a href="#" onclick="return false;">Contáctenos</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="footer-col">
+                    <div class="footer-group">
+                        <h4 class="footer-title">Quiénes somos</h4>
+                        <ul class="footer-links">
+                            <li><a href="#" onclick="return false;">Tern Business</a></li>
+                            <li><a href="#" onclick="return false;">Empleo</a></li>
+                            <li><a href="#" onclick="return false;">Sustentabilidad</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Col 4: Newsletter Box -->
+                <div class="footer-newsletter-col">
+                    <div class="newsletter-card">
+                        <h4 class="newsletter-title">SUSCRIBITE</h4>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="TU EMAIL" class="newsletter-input" required>
+                            <button type="submit" class="newsletter-btn" aria-label="Suscribirse">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                        </form>
+                        <p class="newsletter-thanks" id="newsletter-thanks" role="status" aria-live="polite">¡Muchas gracias!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Row -->
+            <div class="footer-bottom">
+                <div class="footer-social-icons">
+                    <a href="https://www.instagram.com/ternbicycles" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/ternbicycles" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://www.youtube.com/user/ternbicycles" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                        </svg>
+                    </a>
+                    <a href="https://www.ternbicycles.com/en/contact" target="_blank" rel="noopener noreferrer" aria-label="Mail">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Tern Brand Signature Logo in Bottom Right -->
+                <div class="footer-brand-logo">
+                    <img src="assets/tern-bird-white.png" alt="Tern" class="footer-bird-logo">
+                    <span class="footer-brand-text">tern</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video lightbox modal -->
+    <div class="video-lightbox" id="video-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Reproductor de video">
+        <div class="video-lightbox-backdrop" data-close="1"></div>
+        <div class="video-lightbox-inner">
+            <button class="video-lightbox-close" id="video-lightbox-close" type="button" aria-label="Cerrar video">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="video-lightbox-frame" id="video-lightbox-frame"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
